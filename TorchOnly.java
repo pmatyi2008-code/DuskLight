@@ -20,7 +20,7 @@ public final class TorchOnly implements ClassFileTransformer {
         if(name==null || !versions.containsKey(name))return null;
         try {
             if(!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data)).equals(versions.get(name))){
-                System.out.println("[AlkonyLight] Unsupported version. Keeping vanilla lighting.");
+                System.out.println("[DuskLight] Unsupported version. Keeping vanilla lighting.");
                 return null;
             }
             byte[] copy;
@@ -64,10 +64,10 @@ public final class TorchOnly implements ClassFileTransformer {
                 }));
             if(edits[0]==0) throw new IllegalStateException(method);
             loaded.add(name);
-            System.out.println("[AlkonyLight] "+method+" "+edits[0]);
+            System.out.println("[DuskLight] "+method+" "+edits[0]);
             return copy;
         }catch(Exception e){
-            System.err.println("[AlkonyLight] Keeping vanilla lighting: "+e);
+            System.err.println("[DuskLight] Keeping vanilla lighting: "+e);
             return null;
         }
     }
